@@ -1,5 +1,7 @@
 # Pre-Validation Framework for Intent-Based Networking
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22261982.svg)](https://doi.org/10.5281/zenodo.22261982)
+
 Complete source-code repository for:
 
 > **Design and Implementation of a Pre-Validation Framework for Intent-Based Networking (IBN) to Enhance Automated Compliance**
@@ -222,6 +224,14 @@ Confirm the GitHub **Actions** tab shows the test workflow passing. Do not uploa
 - [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) - Ryu, Eventlet, OVS, and Mininet fixes.
 - [`docs/GITHUB_UPLOAD.md`](docs/GITHUB_UPLOAD.md) - command-line and web upload steps.
 - [`docs/DEFENCE_QA.md`](docs/DEFENCE_QA.md) - short answers to likely examiner questions.
+
+## Citation and permanent archive
+
+Version 1.0.0 is permanently archived on Zenodo:
+
+**DOI:** [10.5281/zenodo.22261982](https://doi.org/10.5281/zenodo.22261982)
+
+Citation metadata is also provided in [`CITATION.cff`](CITATION.cff).
 
 ## Safety and scope
 
