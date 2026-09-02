@@ -1,0 +1,12 @@
+[
+  {
+    "intent_id": "POLICY-BASELINE-001",
+    "source": "Finance",
+    "destination": "Cloud",
+    "service": "443",
+    "action": "ALLOW",
+    "priority": 100,
+    "audit_required": true
+  }
+]
+

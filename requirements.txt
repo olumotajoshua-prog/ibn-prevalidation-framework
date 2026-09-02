@@ -1,0 +1,3 @@
+# The core validation framework uses only the Python 3.10 standard library.
+# Install the local package with: python3 -m pip install -e .
+

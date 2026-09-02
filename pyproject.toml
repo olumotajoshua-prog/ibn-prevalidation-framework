@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61,<66", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ibn-prevalidation-framework"
+version = "1.0.0"
+description = "Rule-based pre-validation and transition assurance for Intent-Based Networking"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Joshua Olatunde Olumota"}]
+keywords = ["intent-based-networking", "sdn", "zero-trust", "openflow", "mininet"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9", "pytest-cov>=5,<7"]
+
+[project.scripts]
+ibn-framework = "ibn_prevalidator.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+

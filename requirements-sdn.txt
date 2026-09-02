@@ -1,0 +1,6 @@
+# Ryu 4.34 uses a legacy setup interface, so setuptools must remain below 66.
+setuptools>=61,<66
+wheel
+eventlet==0.33.3
+ryu==4.34
+

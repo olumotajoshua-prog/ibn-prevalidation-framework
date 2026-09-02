@@ -1,0 +1,8 @@
+{
+  "intent_id": "DEMO-ACCEPT-001",
+  "source": "IT",
+  "destination": "Cloud",
+  "service": "8080",
+  "action": "ALLOW"
+}
+

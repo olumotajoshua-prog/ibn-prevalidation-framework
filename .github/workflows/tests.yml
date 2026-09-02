@@ -1,0 +1,31 @@
+name: Test IBN Framework
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  core-tests:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+      - name: Install project
+        run: |
+          python -m pip install --upgrade pip "setuptools<66" wheel
+          python -m pip install -e ".[dev]"
+      - name: Compile source
+        run: python -m compileall -q src controller topology experiments *.py
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Run thesis scenarios
+        run: python -m ibn_prevalidator.cli scenarios --file scenarios/scenarios.json
+

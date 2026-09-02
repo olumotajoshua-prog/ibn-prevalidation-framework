@@ -1,0 +1,8 @@
+{
+  "intent_id": "DEMO-REJECT-001",
+  "source": "Guest",
+  "destination": "Finance",
+  "service": "80",
+  "action": "ALLOW"
+}
+

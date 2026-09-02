@@ -1,0 +1,67 @@
+[
+  {
+    "id": "TC-01",
+    "title": "Guest to Finance is rejected",
+    "golden_rule": "GR-02",
+    "intent": {"source": "Guest", "destination": "Finance", "service": "80", "action": "ALLOW"},
+    "active_policies": [],
+    "expected_status": "REJECTED"
+  },
+  {
+    "id": "TC-02",
+    "title": "Duplicate IT-to-Cloud policy is rejected",
+    "golden_rule": "GR-06",
+    "intent": {"source": "IT", "destination": "Cloud", "service": "8080", "action": "ALLOW"},
+    "active_policies": [{"intent_id": "ACTIVE-02", "source": "IT", "destination": "Cloud", "service": "8080", "action": "ALLOW"}],
+    "expected_status": "REJECTED"
+  },
+  {
+    "id": "TC-03",
+    "title": "Contradictory policy is rejected",
+    "golden_rule": "GR-05",
+    "intent": {"source": "IT", "destination": "Cloud", "service": "8080", "action": "DENY"},
+    "active_policies": [{"intent_id": "ACTIVE-03", "source": "IT", "destination": "Cloud", "service": "8080", "action": "ALLOW"}],
+    "expected_status": "REJECTED"
+  },
+  {
+    "id": "TC-04",
+    "title": "Compliant IT-to-Cloud request is accepted",
+    "golden_rule": "ALL",
+    "intent": {"source": "IT", "destination": "Cloud", "service": "8080", "action": "ALLOW"},
+    "active_policies": [],
+    "expected_status": "ACCEPTED"
+  },
+  {
+    "id": "TC-05",
+    "title": "Blanket Finance access is rejected",
+    "golden_rule": "GR-03",
+    "intent": {"source": "IT", "destination": "Finance", "service": "all", "action": "ALLOW"},
+    "active_policies": [],
+    "expected_status": "REJECTED"
+  },
+  {
+    "id": "TC-06",
+    "title": "Guest-to-Cloud access is rejected",
+    "golden_rule": "GR-04",
+    "intent": {"source": "Guest", "destination": "Cloud", "service": "443", "action": "ALLOW"},
+    "active_policies": [],
+    "expected_status": "REJECTED"
+  },
+  {
+    "id": "TC-07",
+    "title": "Specific policy shadowed by broader policy is flagged",
+    "golden_rule": "GR-07",
+    "intent": {"source": "IT", "destination": "Cloud", "service": "443", "action": "ALLOW"},
+    "active_policies": [{"intent_id": "ACTIVE-07", "source": "IT", "destination": "Cloud", "service": "all", "action": "ALLOW", "priority": 200}],
+    "expected_status": "FLAGGED_SHADOWED"
+  },
+  {
+    "id": "TC-08",
+    "title": "Guest request receives a default 24-hour expiry",
+    "golden_rule": "GR-10",
+    "intent": {"source": "Guest", "destination": "IT", "service": "80", "action": "ALLOW", "temporary": true},
+    "active_policies": [],
+    "expected_status": "ACCEPTED"
+  }
+]
+

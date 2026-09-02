@@ -1,0 +1,9 @@
+{
+  "intent_id": "DEMO-TEMP-001",
+  "source": "Guest",
+  "destination": "IT",
+  "service": "80",
+  "action": "ALLOW",
+  "temporary": true
+}
+
