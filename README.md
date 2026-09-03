@@ -43,7 +43,7 @@ The default mode is a safe **dry run**, so the full validation pipeline can be d
 
 An interactive, publicly accessible demonstration is available at:
 
-**[Open the IBN Pre-Validation Live Demo](https://joshua-ibn-prevalidation-demo.tosinolumota.chatgpt.site)**
+**[Open the IBN Pre-Validation Live Demo](https://olumotajoshua-prog.github.io/ibn-prevalidation-framework/)**
 
 The web demonstration mirrors the repository's Golden Rules and eight thesis scenarios. It runs as a safe simulation and does not connect to or modify a real network.
 
