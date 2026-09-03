@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive live demonstration of the IBN Pre-Validation Framework by Joshua Olatunde Olumota.">
+  <title>IBN Pre-Validation Framework — Live Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#demo">Skip to live demo</a>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#demo" aria-label="IBN Pre-Validation home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 44" role="img"><path d="M20 2 36 8v12c0 10.5-6.6 18.5-16 22C10.6 38.5 4 30.5 4 20V8l16-6Z"/><path d="m13 22 4.2 4.2L28 15.5"/></svg>
+      </span>
+      <span><strong>IBN Pre-Validation</strong><small>Live Demonstration</small></span>
+    </a>
+    <nav aria-label="Project links">
+      <a href="https://github.com/olumotajoshua-prog/ibn-prevalidation-framework" target="_blank" rel="noreferrer">Source code</a>
+      <a href="https://doi.org/10.5281/zenodo.22261982" target="_blank" rel="noreferrer">DOI archive</a>
+      <span class="version">v1.0.0</span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow"><span></span> Automated compliance checkpoint</p>
+        <h1 id="page-title">Validate network intent <em>before</em> enforcement.</h1>
+        <p class="lede">Submit an intent, inspect the rule decision, and preview its OpenFlow translation. This browser demonstration mirrors the Python validation logic in the published repository.</p>
+      </div>
+      <div class="author-card">
+        <span>Research prototype by</span>
+        <strong>Joshua Olatunde Olumota</strong>
+        <small>B.Sc. Cybersecurity · 2026</small>
+      </div>
+    </section>
+
+    <section class="pipeline" aria-label="Validation pipeline">
+      <div class="pipeline-step active"><span>01</span><strong>Intent</strong><small>JSON request</small></div>
+      <i aria-hidden="true"></i>
+      <div class="pipeline-step"><span>02</span><strong>Rules</strong><small>GR-01–GR-10</small></div>
+      <i aria-hidden="true"></i>
+      <div class="pipeline-step"><span>03</span><strong>Conflicts</strong><small>Policy state</small></div>
+      <i aria-hidden="true"></i>
+      <div class="pipeline-step"><span>04</span><strong>Decision</strong><small>Audit record</small></div>
+    </section>
+
+    <section class="demo-grid" id="demo">
+      <form class="panel intent-panel" id="intent-form">
+        <div class="panel-heading">
+          <div>
+            <p class="kicker">Intent Manager</p>
+            <h2>Proposed network intent</h2>
+          </div>
+          <span class="safe-mode"><span></span> Safe simulation</span>
+        </div>
+
+        <label class="field field-wide">
+          <span>Prepared thesis scenario</span>
+          <select id="scenario">
+            <option value="custom">Custom intent</option>
+            <option value="TC-01">TC-01 · Guest → Finance rejection</option>
+            <option value="TC-02">TC-02 · Duplicate policy</option>
+            <option value="TC-03">TC-03 · Contradictory policy</option>
+            <option value="TC-04" selected>TC-04 · Compliant IT → Cloud</option>
+            <option value="TC-05">TC-05 · Blanket Finance access</option>
+            <option value="TC-06">TC-06 · Guest → Cloud rejection</option>
+            <option value="TC-07">TC-07 · Shadowed policy</option>
+            <option value="TC-08">TC-08 · Temporary Guest access</option>
+          </select>
+        </label>
+
+        <div class="field-grid">
+          <label class="field">
+            <span>Source segment</span>
+            <select id="source">
+              <option>IT</option><option>Finance</option><option>Guest</option><option>Cloud</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Destination segment</span>
+            <select id="destination">
+              <option>Cloud</option><option>Finance</option><option>IT</option><option>Guest</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Service / TCP port</span>
+            <input id="service" type="text" inputmode="numeric" value="8080" placeholder="e.g. 443 or all" autocomplete="off">
+          </label>
+          <label class="field">
+            <span>Requested action</span>
+            <select id="action"><option>ALLOW</option><option>DENY</option></select>
+          </label>
+        </div>
+
+        <label class="check-row">
+          <input id="temporary" type="checkbox">
+          <span><strong>Temporary access</strong><small>GR-10 applies a 24-hour expiry when required.</small></span>
+        </label>
+
+        <div class="form-actions">
+          <button class="primary-button" type="submit">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            Validate intent
+          </button>
+          <button class="secondary-button" type="button" id="run-all">Run all 8 scenarios</button>
+        </div>
+
+        <p class="form-note">No controller or switch is contacted. Real deployment remains available only through the repository’s documented Ubuntu, Mininet and Ryu laboratory.</p>
+      </form>
+
+      <section class="panel decision-panel" aria-live="polite" aria-labelledby="decision-title">
+        <div class="panel-heading">
+          <div>
+            <p class="kicker">Validation Engine</p>
+            <h2 id="decision-title">Decision and evidence</h2>
+          </div>
+          <span class="decision-badge ready" id="decision-badge">READY</span>
+        </div>
+
+        <div class="decision-summary" id="decision-summary">
+          <div class="decision-icon" id="decision-icon" aria-hidden="true">→</div>
+          <div>
+            <p id="decision-label">Awaiting validation</p>
+            <span id="decision-reason">Choose a scenario or define a custom intent, then validate it.</span>
+          </div>
+        </div>
+
+        <div class="evidence-row">
+          <div><span>Triggered rules</span><strong id="rules-output">—</strong></div>
+          <div><span>Deployment gate</span><strong id="gate-output">Not evaluated</strong></div>
+          <div><span>Audit status</span><strong id="audit-output">Pending</strong></div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Validation evidence">
+          <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="intent-output">Normalized intent</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="flow-output">OpenFlow preview</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="audit-log">Audit event</button>
+        </div>
+        <pre class="code-output tab-panel active" id="intent-output" role="tabpanel">{
+  "status": "ready",
+  "message": "Submit an intent to begin"
+}</pre>
+        <pre class="code-output tab-panel" id="flow-output" role="tabpanel"># Flow preview becomes available for accepted intents.</pre>
+        <pre class="code-output tab-panel" id="audit-log" role="tabpanel"># Every validation decision produces an audit event.</pre>
+      </section>
+    </section>
+
+    <section class="scenario-results" id="scenario-results" hidden aria-labelledby="scenario-results-title">
+      <div class="results-heading">
+        <div><p class="kicker">Automated scenario check</p><h2 id="scenario-results-title">Chapter Four test matrix</h2></div>
+        <strong id="scenario-score">0/8 passed</strong>
+      </div>
+      <div class="results-table-wrap">
+        <table>
+          <thead><tr><th>Test</th><th>Golden Rule</th><th>Expected</th><th>Observed</th><th>Result</th></tr></thead>
+          <tbody id="scenario-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="rules-section" aria-labelledby="rules-title">
+      <div class="section-heading">
+        <div><p class="kicker">Policy specification</p><h2 id="rules-title">Ten configurable Golden Rules</h2></div>
+        <p>The same rule identifiers used in the Python source, test suite and thesis evaluation.</p>
+      </div>
+      <div class="rules-grid" id="rules-grid"></div>
+    </section>
+
+    <section class="transition-card">
+      <div>
+        <p class="kicker">GR-09 · Transition Atomicity</p>
+        <h2>Close the policy Transition Window</h2>
+        <p>The framework keeps the old rule active until the replacement is installed and verified.</p>
+      </div>
+      <div class="transition-flow" aria-label="Safe policy update sequence">
+        <span><b>1</b> Install new</span><i>→</i><span><b>2</b> Verify new</span><i>→</i><span><b>3</b> Remove old</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>IBN Pre-Validation Framework v1.0.0</strong> · Academic research prototype</p>
+    <p><a href="https://github.com/olumotajoshua-prog/ibn-prevalidation-framework" target="_blank" rel="noreferrer">GitHub repository</a><span>·</span><a href="https://doi.org/10.5281/zenodo.22261982" target="_blank" rel="noreferrer">Zenodo DOI</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
