@@ -39,6 +39,14 @@ flowchart TD
 
 The default mode is a safe **dry run**, so the full validation pipeline can be demonstrated without Mininet, Ryu, root permission, or network changes. The Open vSwitch mode is enabled only with `--apply`.
 
+## Live web demonstration
+
+An interactive, publicly accessible demonstration is available at:
+
+**[Open the IBN Pre-Validation Live Demo](https://joshua-ibn-prevalidation-demo.tosinolumota.chatgpt.site)**
+
+The web demonstration mirrors the repository's Golden Rules and eight thesis scenarios. It runs as a safe simulation and does not connect to or modify a real network.
+
 ## Quick start: core demonstration
 
 Requirements: Git and Python 3.10 or later.
