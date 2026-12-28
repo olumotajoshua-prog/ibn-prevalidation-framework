@@ -1,56 +1,12 @@
 {
-  "GR-01": {
-    "name": "Default Deny",
-    "enabled": true,
-    "description": "Reject an intent that lacks source, destination, service, or a valid action."
-  },
-  "GR-02": {
-    "name": "Guest Isolation",
-    "enabled": true,
-    "description": "Deny Guest ALLOW intents to configured sensitive destinations.",
-    "protected_destinations": ["Finance"]
-  },
-  "GR-03": {
-    "name": "Finance Port Restriction",
-    "enabled": true,
-    "description": "Reject blanket ALLOW access to the Finance segment."
-  },
-  "GR-04": {
-    "name": "Controlled Cloud Access",
-    "enabled": true,
-    "description": "Permit Cloud ALLOW intents only from approved source segments.",
-    "allowed_sources": ["IT", "Finance"]
-  },
-  "GR-05": {
-    "name": "Contradictory Policy Detection",
-    "enabled": true,
-    "description": "Reject an opposite action for an active source-destination-service tuple."
-  },
-  "GR-06": {
-    "name": "Duplicate Policy Detection",
-    "enabled": true,
-    "description": "Reject an identical active policy so it is not re-installed."
-  },
-  "GR-07": {
-    "name": "Shadowed Policy Detection",
-    "enabled": true,
-    "description": "Flag a specific intent covered by a broader active policy."
-  },
-  "GR-08": {
-    "name": "Mandatory Audit Logging",
-    "enabled": true,
-    "description": "Tag accepted intents for audit logging and record every decision."
-  },
-  "GR-09": {
-    "name": "Transition Atomicity",
-    "enabled": true,
-    "description": "Install and verify the new policy before removing the old policy."
-  },
-  "GR-10": {
-    "name": "Bounded Temporary Access",
-    "enabled": true,
-    "description": "Apply an expiry to Guest or temporary access when one is omitted.",
-    "default_expiry_hours": 24
-  }
+  "GR-01": {"name":"Default Deny","enabled":true,"description":"Reject intents missing source, destination, service, or a valid action."},
+  "GR-02": {"name":"Guest Isolation","enabled":true,"description":"Reject Guest ALLOW intents to Finance or IT.","protected_destinations":["Finance","IT"]},
+  "GR-03": {"name":"Finance Port Restriction","enabled":true,"description":"Reject blanket ALLOW access to Finance."},
+  "GR-04": {"name":"Controlled Cloud Access","enabled":true,"description":"Only IT or Finance may ALLOW access to Cloud.","allowed_sources":["IT","Finance"]},
+  "GR-05": {"name":"Contradictory Policy Detection","enabled":true,"description":"Reject an opposite action for an active tuple."},
+  "GR-06": {"name":"Duplicate Policy Detection","enabled":true,"description":"Reject an identical active policy."},
+  "GR-07": {"name":"Shadowed Policy Detection","enabled":true,"description":"Flag specific intents covered by broader active policies."},
+  "GR-08": {"name":"Mandatory Audit Logging","enabled":true,"description":"Tag accepted intents for audit logging and record every decision."},
+  "GR-09": {"name":"Transition Atomicity","enabled":true,"description":"Install and verify new policy before removing old policy."},
+  "GR-10": {"name":"Bounded Temporary Access","enabled":true,"description":"Apply a default expiry and reject already-expired temporary access.","default_expiry_hours":24}
 }
-
