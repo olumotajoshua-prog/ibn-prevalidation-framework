@@ -35,6 +35,10 @@ class ValidationEngine:
         if rejected:
             return rejected
 
+        rejected = self._temporary_access_checks(intent)
+        if rejected:
+            return rejected
+
         conflict = self._conflict_checks(intent, policies)
         if conflict:
             return conflict
@@ -93,7 +97,7 @@ class ValidationEngine:
         if rule_enabled(self.rules, "GR-02") and intent.action == "ALLOW":
             destinations = {
                 item.casefold()
-                for item in self.rules["GR-02"].get("protected_destinations", ["Finance"])
+                for item in self.rules["GR-02"].get("protected_destinations", ["Finance", "IT"])
             }
             if intent.source.casefold() == "guest" and intent.destination.casefold() in destinations:
                 return self._reject(intent, "GR-02", f"Guest cannot access {intent.destination}")
@@ -108,6 +112,22 @@ class ValidationEngine:
             }
             if intent.destination.casefold() == "cloud" and intent.source.casefold() not in cloud_sources:
                 return self._reject(intent, "GR-04", "Only IT or Finance may access Cloud")
+        return None
+
+    def _temporary_access_checks(self, intent: Intent) -> ValidationDecision | None:
+        if not rule_enabled(self.rules, "GR-10"):
+            return None
+        if not (intent.source.casefold() == "guest" or intent.temporary):
+            return None
+        if intent.expiry:
+            try:
+                expiry = datetime.fromisoformat(intent.expiry.replace("Z", "+00:00"))
+                if expiry.tzinfo is None:
+                    return self._reject(intent, "GR-10", "Expiry must include a timezone")
+                if expiry <= datetime.now(timezone.utc):
+                    return self._reject(intent, "GR-10", "Temporary access expiry must be in the future")
+            except ValueError:
+                return self._reject(intent, "GR-10", "Expiry must be a valid ISO-8601 timestamp")
         return None
 
     def _conflict_checks(
